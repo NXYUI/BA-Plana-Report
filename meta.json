@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "source": "https://schaledb.com/data/kr/students.min.json",
-  "count": 283,
-  "sha256": "4873aca5be07f965c45cf0b6e4fb9347917ca9f538c44c6a6e59b31c7215dd6c",
+  "count": 284,
+  "sha256": "e4090ede2ca72fb4f073b699d260897dff3025d14d0ab03ec8e0e9d1555a8120",
   "skills": {
     "source": [
       "https://schaledb.com/data/kr/students.min.json",
       "https://schaledb.com/data/kr/localization.min.json"
     ],
-    "count": 283,
-    "sha256": "8e7f3f1f20290ef91cf1d972236744bdc01360fbc498eb15767487db8ffc25aa"
+    "count": 284,
+    "sha256": "7969f7acddbb2e2659de0b8cd03f841efa4220e9766a0177a44841b735bcee52"
   },
   "bond": {
     "source": [
@@ -17,13 +17,13 @@
       "https://schaledb.com/data/kr/voice.min.json",
       "https://schaledb.com/data/kr/localization.min.json"
     ],
-    "count": 283,
-    "withLines": 283,
-    "sha256": "bc959ef94e22e119944f7b0b4efc0645b1bffbd451c8b69d152d534e51520046"
+    "count": 284,
+    "withLines": 284,
+    "sha256": "8ef83105b7368b0eec9672b597d1dadbafa364fc4543486dede4cc451d0d3fd5"
   },
   "icons": {
-    "student": 283,
-    "skill": 151,
-    "portrait": 283
+    "student": 284,
+    "skill": 152,
+    "portrait": 284
   }
 }
