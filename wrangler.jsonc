@@ -1,0 +1,52 @@
+// BA Plana Report 웹 (Cloudflare Workers: 정적 화면 + /api 서버 + D1)
+// Worker·D1 이름 ba-combat은 옛 이름 그대로 둔다 (대시보드에서만 보이고, 바꾸면 비밀값을 다시 넣어야 한다)
+// 배포: npm run deploy:web  /  로컬: npm run dev:cloud  (docs/deploy-web.md)
+// 주의: wrangler d1 create 등이 이 파일에 바인딩을 덧붙이거나 모양을 바꿀 수 있다. 바인딩은 아래 DB 하나만 둔다
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ba-combat",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  // 이 앱 전용 주소. 배포하면 Cloudflare가 DNS와 인증서를 만든다
+  // 옛 주소는 2026-10-16에 옮기기를 마치고 뗐다
+  // 본인 도메인으로 변경하거나, custom_domain 대신 workers_dev: true를 써도 된다
+  "routes": [{ "pattern": "example.com", "custom_domain": true }],
+  // 다른 주소로는 열지 않는다: 주소마다 브라우저 저장소가 따로이고, 에지 보안 규칙도 이 도메인에만 걸리기 때문
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist-web",
+    "binding": "ASSETS",
+    // /api만 Worker를 거치고, 화면 파일은 바로 나간다 (요청 수 한도에 들어가지 않음)
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ba-combat",
+      // npx wrangler d1 create ba-combat 로 만든 DB ID로 교체한다
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Discord 개발자 포털의 Application(Client) ID (공개 값). 비밀키는 npx wrangler secret put DISCORD_CLIENT_SECRET
+    // Discord ID를 키 해시로 바꾸는 비밀키는 npx wrangler secret put DISCORD_ID_KEY (바꾸지 않는다, docs/deploy-web.md 5·7)
+    "DISCORD_CLIENT_ID": "",
+    // 주인 Discord ID(쉼표로 여러 개): 언제나 관리자이고 관리자를 넣고 뺄 수 있다. 관리자·전술분석가는 관리 화면 "권한"에서 정한다 (docs/deploy-web.md 7)
+    "OWNER_DISCORD_IDS": "",
+    // 공유 통계 재계산에 하루(UTC) 쓰는 D1 읽기 행 수. 무료 플랜 한도(500만)의 일부. 유료 플랜이면 늘린다
+    "STATS_DAILY_READ_BUDGET": "2000000"
+  },
+  // 공유 통계 중 바뀐 시즌만 다시 계산 (worker/stats.ts). 무료 플랜도 예약 작업을 쓸 수 있다
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "ratelimits": [
+    // 로그인: IP마다 1분에 10번
+    { "name": "AUTH_LIMITER", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } },
+    // API: 사용자마다 1분에 120번
+    { "name": "API_LIMITER", "namespace_id": "4102", "simple": { "limit": 120, "period": 60 } },
+    // API: IP마다 1분에 120번 (세션 확인 전에)
+    { "name": "IP_LIMITER", "namespace_id": "4103", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

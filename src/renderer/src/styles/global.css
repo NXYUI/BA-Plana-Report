@@ -1,0 +1,598 @@
+/* design-system/ba-tactical-analyzer/MASTER.md 기준 기본 스타일 */
+/* 색 토큰은 theme.css (라이트/다크·색상 톤 프리셋). 여기는 모양 토큰만 */
+:root {
+  --space-xs: 2px;
+  --space-sm: 4px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --sidebar-width: 208px;
+  --font-sans: 'Pretendard Variable', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  /* 움직임 (MASTER Motion): 빠르게 들어오고 부드럽게 멈춘다. 들어올 때 ease-in을 쓰지 않는다 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --transition: 150ms var(--ease-out);
+
+  /* 글자 (MASTER Typography). 판단에 쓰는 정보는 크고 진하게, 메타 정보만 작게.
+     Windows에서 Pretendard 400이 얇게 보여 본문은 가변 굵기 450 */
+  --text-meta: 13px; /* 출처·단위·보조 시각처럼 놓쳐도 판단이 달라지지 않는 정보 (최소 크기) */
+  --text-desc: 14px; /* 설명, 표, 라벨, 작은 버튼 */
+  --text-body: 15px; /* 본문, 입력, 버튼 */
+  --text-sub: 16px; /* 카드·상세 안 소제목, 표 안 핵심 숫자 */
+  --text-section: 18px; /* 섹션 제목, 대화상자 제목 */
+  --text-page: 24px; /* 페이지 제목 */
+  --text-kpi: 28px; /* 따로 보여 주는 큰 수치 */
+  --weight-body: 450;
+  --weight-label: 600;
+  --weight-heading: 650;
+  --weight-key: 650;
+
+  /* 테마 색에서 만드는 컨트롤 색 (theme.css의 색 토큰을 따라 라이트/다크·프리셋마다 바뀐다) */
+  /* 체크 상자 테두리: 바탕과 3:1 이상 */
+  --color-control-border: color-mix(in srgb, var(--color-muted-foreground) 75%, var(--color-card));
+  /* 표의 줄 사이처럼 같은 덩어리 안을 나누는 선: 바깥 테두리보다 옅게 */
+  --color-border-soft: color-mix(in srgb, var(--color-border) 60%, transparent);
+  --color-scrollbar: color-mix(in srgb, var(--color-muted-foreground) 45%, transparent);
+  --color-scrollbar-hover: color-mix(in srgb, var(--color-muted-foreground) 70%, transparent);
+  --color-selection: color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* 스크롤 막대: 운영체제 기본(화살표 달린 굵은 막대) 대신 얇은 테마 색 */
+html {
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+* {
+  scrollbar-width: thin;
+}
+::selection {
+  background: var(--color-selection);
+}
+
+/* 브라우저 기본 모양 지우기 */
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+/* 클래스 없는 본문 링크 (버튼 모양 링크는 .btn이 정한다) */
+a:not([class]) {
+  color: var(--color-primary-text);
+  text-underline-offset: 2px;
+}
+a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: 1.5;
+  color: var(--color-foreground);
+  background: var(--color-background);
+  /* 한국어는 낱말 중간에서 줄을 바꾸지 않는다 ("오버레이/를" 대신 "오버레이를"을 다음 줄로).
+     띄어쓰기 없는 긴 글자(파일 이름 등)만 칸을 넘칠 때 아무 데서나 끊는다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  /* -webkit-font-smoothing: antialiased는 쓰지 않는다 (macOS에서 글자를 더 가늘게 만든다) */
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.3;
+  font-weight: var(--weight-heading);
+  text-wrap: balance;
+}
+/* 설명 글은 마지막 줄에 한두 글자만 남지 않게 */
+p,
+li,
+.caption,
+.notice {
+  text-wrap: pretty;
+}
+h1 {
+  font-size: var(--text-page);
+  font-weight: 700;
+}
+h2 {
+  font-size: var(--text-section);
+}
+h3 {
+  font-size: var(--text-sub);
+}
+p {
+  margin: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.muted {
+  color: var(--color-muted-foreground);
+}
+/* 보조 설명·메타 정보. 판단에 쓰는 숫자·경고는 이것으로 쓰지 않는다 (.key-num, .notice) */
+.caption {
+  font-size: var(--text-meta);
+  color: var(--color-muted-foreground);
+}
+/* 판단에 쓰는 핵심 숫자 (승률·점수) */
+.key-num {
+  font-size: var(--text-sub);
+  font-weight: var(--weight-key);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-foreground);
+}
+/* 해석을 바꾸는 말 ("승률 아님", "근거 없음", "추정", "다른 시즌 포함")은 설명보다 굵게 */
+.qualifier {
+  font-size: var(--text-desc);
+  font-weight: var(--weight-label);
+  color: var(--color-muted-foreground);
+}
+.qualifier.strong {
+  color: var(--color-foreground);
+}
+/* 근거량처럼 함께 읽어야 하는 숫자 (판수·승패) */
+.evidence {
+  font-size: var(--text-desc);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-foreground);
+}
+/* 화면에는 안 보이고 화면 낭독기만 읽는 글자. top/left를 정해 두지 않으면 안쪽 스크롤 영역의 아래쪽에 있는 것이
+   문서 기준으로 자리를 잡아 브라우저 전체 스크롤을 빈 공간까지 늘린다 */
+.visually-hidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* ── 버튼 ───────────────────────────────── */
+.btn {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform 120ms var(--ease-out);
+  white-space: nowrap;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  min-height: 36px;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-primary-text);
+  border-color: var(--color-border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-muted);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-muted-foreground);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-muted);
+  color: var(--color-foreground);
+}
+.btn-danger {
+  background: var(--color-destructive);
+  color: var(--color-on-destructive);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-destructive-hover);
+}
+.btn-icon {
+  min-width: 32px;
+  padding: 6px;
+}
+.btn-sm {
+  /* 마우스로 쓰는 촘촘한 데스크톱 화면도 누르는 영역은 32px 이상 (MASTER) */
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: var(--text-desc);
+}
+
+/* ── 입력 ───────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.field > label,
+.field-label {
+  font-size: var(--text-desc);
+  font-weight: var(--weight-label);
+  color: var(--color-muted-foreground);
+}
+.input,
+.select {
+  font: inherit;
+  padding: 6px 10px;
+  min-height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+.input:focus,
+.select:focus {
+  border-color: var(--color-ring);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-ring-soft);
+}
+.input::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.85;
+}
+textarea.input {
+  min-height: 64px;
+  resize: vertical;
+}
+/* 고르기: 운영체제 기본 화살표 대신 테마 색 꺾쇠 (대각선 두 개로 V를 그린다. 아이콘 선 굵기와 맞춘다) */
+.select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 30px;
+  background-image:
+    linear-gradient(45deg, transparent 40%, var(--color-muted-foreground) 40%, var(--color-muted-foreground) 60%, transparent 60%),
+    linear-gradient(135deg, transparent 40%, var(--color-muted-foreground) 40%, var(--color-muted-foreground) 60%, transparent 60%);
+  background-position:
+    right 15px center,
+    right 10px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.select:hover:not(:disabled):not(:focus),
+.input:hover:not(:disabled):not(:focus) {
+  border-color: var(--color-control-border);
+}
+.select option,
+.select optgroup {
+  background: var(--color-card);
+  color: var(--color-foreground);
+}
+.input:disabled,
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* 숫자 칸: 기본 위아래 버튼 대신 옆의 −/+ 버튼 (NumberStepper) */
+.input[type='number'] {
+  appearance: textfield;
+}
+.input[type='number']::-webkit-inner-spin-button,
+.input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+/* 날짜·시각 칸: 달력 단추와 고른 칸 색 */
+.input::-webkit-calendar-picker-indicator {
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
+  cursor: pointer;
+  transition:
+    opacity var(--transition),
+    background-color var(--transition);
+}
+.input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background-color: var(--color-muted);
+}
+.input::-webkit-datetime-edit-year-field:focus,
+.input::-webkit-datetime-edit-month-field:focus,
+.input::-webkit-datetime-edit-day-field:focus,
+.input::-webkit-datetime-edit-hour-field:focus,
+.input::-webkit-datetime-edit-minute-field:focus,
+.input::-webkit-datetime-edit-ampm-field:focus {
+  background: var(--color-primary-soft);
+  color: var(--color-foreground);
+  border-radius: 2px;
+}
+
+/* 체크 상자·라디오: 운영체제 기본 모양 대신 테마 색 (18px, 글자와 함께 누르는 label 안에 둔다) */
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  cursor: pointer;
+  vertical-align: middle;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+input[type='radio'] {
+  border-radius: 50%;
+}
+input[type='checkbox']::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--color-on-primary);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+  transform: scale(0);
+  transition: transform 120ms ease-out;
+}
+input[type='radio']::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-text);
+  transform: scale(0);
+  transition: transform 120ms ease-out;
+}
+input[type='checkbox']:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+input[type='radio']:checked {
+  border-color: var(--color-primary-text);
+}
+input[type='checkbox']:checked::before,
+input[type='radio']:checked::before {
+  transform: scale(1);
+}
+input[type='checkbox']:hover:not(:disabled),
+input[type='radio']:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* 고대비 모드에서는 배경색·그림자가 지워져 체크 표시·포커스·화살표가 안 보이므로 기본 모양과 테두리로 */
+@media (forced-colors: active) {
+  .input:focus,
+  .select:focus {
+    outline: 2px solid CanvasText;
+    outline-offset: 1px;
+  }
+  .select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    appearance: auto;
+  }
+  input[type='checkbox']::before,
+  input[type='radio']::before {
+    content: none;
+  }
+}
+
+/* 접는 영역: 기본 삼각형 대신 꺾쇠 (summary를 flex로 두면 기본 표시가 사라진다) */
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 2px;
+  border-right: 2px solid var(--color-muted-foreground);
+  border-bottom: 2px solid var(--color-muted-foreground);
+  transform: rotate(-45deg);
+  transition: transform var(--transition);
+}
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+/* ── 카드 ───────────────────────────────── */
+/* 깊이는 한 가지로: 바닥에 붙은 면(카드·표)은 테두리만, 떠 있는 것(? 카드·대화상자·알림)만 그림자 */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+}
+
+/* ── 배지 ───────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: var(--text-meta);
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge svg {
+  flex: none;
+}
+.badge-win {
+  color: var(--color-win);
+  background: var(--badge-win-bg);
+}
+.badge-lose {
+  color: var(--color-lose);
+  background: var(--badge-lose-bg);
+}
+.badge-attack {
+  color: var(--color-attack);
+  background: var(--badge-attack-bg);
+}
+.badge-defense {
+  color: var(--color-defense);
+  background: var(--badge-defense-bg);
+}
+.badge-warning {
+  color: var(--color-warning);
+  background: var(--badge-warning-bg);
+}
+.badge-neutral {
+  color: var(--color-muted-foreground);
+  background: var(--color-muted);
+}
+/* 정식 버전 전 표시: 상태 배지(승패·공방)와 헷갈리지 않게 테두리가 있는 주 색 */
+.badge-beta {
+  padding: 0 6px;
+  color: var(--color-primary-text);
+  background: var(--color-primary-subtle);
+  border-color: var(--color-primary-border-strong);
+  letter-spacing: 0.04em;
+}
+
+/* ── 표 ─────────────────────────────────── */
+.table-wrap {
+  overflow: auto;
+  min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-desc);
+}
+table.data th,
+table.data td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-border-soft);
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.35;
+  height: 44px;
+}
+table.data thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom-color: var(--color-border);
+  background: var(--color-surface-sunken);
+  font-weight: 600;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+table.data th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+table.data th.sortable:hover {
+  color: var(--color-foreground);
+}
+table.data td.right,
+table.data th.right {
+  text-align: right;
+}
+table.data tbody tr:last-child td {
+  border-bottom: none;
+}
+table.data tbody tr.clickable {
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+table.data tbody tr.clickable:hover,
+table.data tbody tr.selected {
+  background: var(--color-primary-subtle);
+}
+table.data tbody tr.dim td {
+  color: var(--color-muted-foreground);
+}
+
+/* 테마를 바꾸는 순간 (lib/theme.ts) */
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

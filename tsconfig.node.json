@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/main/**/*", "src/core/**/*", "src/preload/**/*", "src/shared/**/*", "src/engine/**/*", "tests/**/*", "scripts/**/*", "electron.vite.config.ts", "vite.web.config.ts", "csp.config.ts", "vitest.config.ts"]
+}

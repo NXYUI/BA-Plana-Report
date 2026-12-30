@@ -1,12 +1,12 @@
 # BA Plana Report `BETA`
 
-> 2026년 10월 16일에 이름을 **BA Combat**에서 **BA Plana Report**로, 웹 주소를 **`plana.report`**로 바꿨습니다.
+> **안내:** 기존 공식 웹 서버(`plana.report`) 운영은 종료되었으며, 직접 빌드하거나 자체 서버를 띄워 사용할 수 있도록 최신 버전(0.8.0) 전체 소스 코드를 공개했습니다.
 
 블루 아카이브 **전술대항전**의 전투 리포트 스크린샷을 넣으면 승패와 양쪽 편성을 자동으로 읽어서, 시즌별로 **조합 승률(공격/방어/전체)** 과 **학생별 기록**을 정리해 주는 프로그램입니다. Windows 앱과 설치 없이 쓰는 웹 버전이 있고(Discord로 로그인하면 두 곳에서 같은 기록을 이어서 씁니다), 원하는 사람끼리 기록을 모아 보는 **공유 통계**도 있습니다.
 
 > 지금은 **베타(0.x)** 버전입니다. 기록이 충분히 쌓이면 1.0으로 올립니다.
 
-**[웹 버전 열기 (plana.report)](https://plana.report)** · [Windows 앱 내려받기](https://github.com/NXYUI/BA-Plana-Report/releases) · [Discord 서버](https://discord.gg/bP3QCEsqsH)
+**[Windows 앱 내려받기](https://github.com/NXYUI/BA-Plana-Report/releases)** · [포크·수정 가이드 (KR/EN)](docs/fork-guide.md) · [소스 빌드와 자체 서버 배포](#소스-빌드와-자체-서버-배포)
 
 ![조합 통계 화면](docs/images/compositions.png)
 
@@ -189,7 +189,7 @@
 
 ## 웹 버전
 
-설치 없이 브라우저에서 쓸 수 있는 웹 버전도 있습니다: **<https://plana.report>**
+설치 없이 브라우저에서 쓸 수 있는 웹 버전 코드도 함께 포함되어 있습니다(공식 호스팅 서버 운영은 종료되었으며, [`docs/deploy-web.md`](docs/deploy-web.md)를 참고해 Cloudflare Workers + D1으로 직접 배포할 수 있습니다).
 
 - 기능은 데스크톱 앱과 같습니다. 스크린샷 인식과 이름 글자 인식(OCR)도 브라우저 안에서 처리합니다.
 - 처음 접속하면 아직 베타 버전이라는 안내를 한 번 보여 줍니다. 닫으면 그 브라우저에서는 다시 보이지 않습니다.
@@ -351,9 +351,25 @@ Get-FileHash .\BA-Plana-Report-<버전>-portable.exe -Algorithm SHA256
 - 학생 명부·공식 시즌 목록을 받으려면 인터넷 연결이 필요합니다(한 번 받으면 오프라인에서도 씁니다). 이름 글자 인식용 한국어 데이터는 앱(웹 버전은 사이트)에 함께 들어 있습니다.
 - 게임 업데이트로 리포트 화면 구성이 바뀌면 인식이 멈출 수 있습니다. 이때는 "화면 구성이 바뀌었을 수 있다"고 안내합니다.
 
+## 소스 빌드와 자체 서버 배포
+
+포크 후 환경별로 수정·확인해야 할 파일과 설정 체크리스트(한국어 / English)는 [`docs/fork-guide.md`](docs/fork-guide.md)에 정리되어 있습니다.
+
+- **환경**: Node.js 22 이상
+- **의존성 설치·검사**:
+  ```bash
+  npm install
+  npm run typecheck
+  npm test
+  ```
+  초상화 인식 전체 회귀 테스트까지 실행하려면 먼저 `npm run test:prepare`로 캐시를 받은 뒤 `npm test`를 실행합니다.
+- **데스크톱 앱 실행·빌드**: `npm run dev` (개발 실행), `npm run dist` (포터블 `.exe` 빌드)
+- **웹 단독 빌드·자체 서버 배포**: `npm run build:web`으로 정적 번들을 만들 수 있습니다. Cloudflare Workers + D1 + Discord OAuth 기반 자체 서버 배포 절차는 [`docs/deploy-web.md`](docs/deploy-web.md)를 참고하세요(`wrangler.jsonc`와 `src/shared/constants.ts`의 `SITE_URL`을 본인 환경 값으로 변경).
+- **로컬 단독 사용 참고**: 현재 시즌 목록은 서버(`/api/seasons`)에서 관리하는 구조라 서버 미연결 시 `"임시 기록"` 시즌에 저장됩니다. 서버 없이 시즌 추가·이름 변경을 쓰려면 코드에 구현된 로컬 시즌 함수(`createSeason`, `renameSeason`)를 화면에 연결해 수정할 수 있습니다.
+
 ## 커뮤니티와 문의
 
-공지, 질문, 버그 제보는 [Discord 서버](https://discord.gg/bP3QCEsqsH)에서 받습니다.
+질문이나 버그 제보는 [GitHub 저장소](https://github.com/NXYUI/BA-Plana-Report)를 이용해 주세요.
 버그를 제보할 때 전투 리포트 스크린샷을 올린다면, 상대 플레이어의 닉네임을 가린 뒤 올려 주세요.
 
 ## 고지

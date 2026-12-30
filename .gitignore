@@ -1,0 +1,16 @@
+﻿node_modules/
+out/
+dist/
+dist-web/
+.wrangler/
+.dev.vars
+# 비밀값이 들어갈 수 있는 파일은 저장소에 올리지 않는다
+.env
+.env.*
+.web-public/
+release/
+BA-DATA/
+tests/.cache/
+*.log
+.DS_Store
+

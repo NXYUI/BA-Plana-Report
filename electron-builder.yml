@@ -1,0 +1,36 @@
+appId: local.ba-plana-report
+productName: BA Plana Report
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+icon: build/icon.png
+# tesseract.js는 worker_threads로 자기 파일을 읽으므로 asar 밖에 둔다
+asarUnpack:
+  - node_modules/tesseract.js/**
+  - node_modules/tesseract.js-core/**
+# OCR 학습 데이터(한국어: 학생 이름·닉네임, 영어: 닉네임)를 앱에 함께 넣는다 (실행 중에 내려받지 않음)
+extraResources:
+  - from: node_modules/@tesseract.js-data/kor/4.0.0_best_int
+    to: ocr
+    filter: ['kor.traineddata.gz']
+  - from: node_modules/@tesseract.js-data/eng/4.0.0_best_int
+    to: ocr
+    filter: ['eng.traineddata.gz']
+# Electron 퓨즈: 배포 exe를 Node처럼 실행하거나 디버거·NODE_OPTIONS로 코드를 끼워 넣는 길을 막고,
+# app.asar만 읽고 그 무결성을 확인한다. (file:// 특권 퓨즈는 렌더러를 file://로 열기 때문에 그대로 둔다)
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target:
+    - target: portable
+      arch: [x64]
+portable:
+  artifactName: BA-Plana-Report-${version}-portable.${ext}
+npmRebuild: false

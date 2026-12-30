@@ -1,0 +1,6 @@
+# 줄 끝은 LF로 통일 (Windows에서 편집해도 저장소에는 LF)
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.gz binary

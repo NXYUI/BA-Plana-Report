@@ -1,0 +1,321 @@
+/*
+ * 색 토큰 (design-system/ba-tactical-analyzer/MASTER.md).
+ * 적용 순서: 라이트 기본(:root) → 다크 기본 → 라이트 프리셋 → 다크 프리셋.
+ * <html data-theme="light|dark" data-preset="blue|sky|violet|pink|teal|graphite">로 고른다. 기본은 라이트·파랑.
+ * 대비는 tests/theme.test.ts가 모든 모드×프리셋 조합에서 검사한다 (본문 4.5:1).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 바탕 */
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-surface-sunken: #f1f5f9;
+  --color-muted: #e9eef6;
+  --color-muted-strong: #cbd5e1;
+  --color-muted-foreground: #475569;
+  --color-border: #dbe3ef;
+  --color-icon-bg: #e0f2fe;
+  --color-backdrop: rgba(15, 23, 42, 0.45);
+
+  /* 주 색 (프리셋이 바꾸는 값) */
+  --color-primary: #1e40af;
+  --color-primary-hover: #1e3a8a;
+  --color-on-primary: #ffffff;
+  --color-primary-text: #1e40af;
+  --color-ring: #1e40af;
+  --color-ring-soft: rgba(30, 64, 175, 0.15);
+  --color-primary-soft: #e0e7ff;
+  --color-primary-subtle: #eff6ff;
+  --color-primary-border: #bfdbfe;
+  --color-primary-border-strong: #93c5fd;
+  --color-data: #3b82f6;
+  --color-data-muted: #94a3b8;
+
+  /* 의미 색 (프리셋과 무관). 색만으로 뜻을 전하지 않고 항상 글자·아이콘과 함께 쓴다 */
+  --color-accent: #d97706;
+  --color-destructive: #dc2626;
+  --color-destructive-hover: #b91c1c;
+  --color-on-destructive: #ffffff;
+  /* 글자로 쓰는 위험 색 (바탕과 4.5:1 이상) */
+  --color-destructive-text: #b91c1c;
+  --color-win: #15803d;
+  --color-lose: #b91c1c;
+  --color-attack: #c2410c;
+  --color-defense: #1d4ed8;
+  --color-striker: #ea580c;
+  /* 작은 글자용: #ea580c는 흰 배경 대비 3.56:1이라 12px 글자 기준(4.5:1)에 못 미친다 */
+  --color-striker-text: #c2410c;
+  --color-special: #2563eb;
+  --color-warning: #b45309;
+  /* 공격·방어 타입 점 (글자 아님, 항상 글자와 함께) */
+  --type-red: #dc2626;
+  --type-yellow: #ca8a04;
+  --type-blue: #2563eb;
+  --type-purple: #9333ea;
+  --type-green: #16a34a;
+  /* 학생 프로필의 공격·방어 타입 칸 바탕 (옅게, 글자는 기본 글자색) */
+  --type-red-soft: rgba(220, 38, 38, 0.08);
+  --type-yellow-soft: rgba(202, 138, 4, 0.1);
+  --type-blue-soft: rgba(37, 99, 235, 0.08);
+  --type-purple-soft: rgba(147, 51, 234, 0.08);
+  --type-green-soft: rgba(22, 163, 74, 0.08);
+  --type-none-soft: rgba(100, 116, 139, 0.08);
+  /* 스킬 아이콘 바탕 (게임처럼 학생의 공격 타입 색). 아이콘을 못 받았을 때 쓰는 흰 글자도 4.5:1이 되게 짙게 */
+  --skill-icon-fg: #ffffff;
+  --skill-icon-red: #b91c1c;
+  --skill-icon-yellow: #a16207;
+  --skill-icon-blue: #1d4ed8;
+  --skill-icon-purple: #7e22ce;
+  --skill-icon-green: #15803d;
+  --skill-icon-none: #475569;
+
+  --badge-win-bg: #dcfce7;
+  --badge-lose-bg: #fee2e2;
+  /* 인연 랭크 (하트): 글자색은 카드·인연 바탕 위 4.5:1 */
+  --color-bond: #be123c;
+  --bond-bg: #fff1f2;
+  --bond-border: #fecdd3;
+  --bond-bar-bg: #ffe4e6;
+  --bond-bar: #f43f5e;
+  --badge-attack-bg: #ffedd5;
+  --badge-defense-bg: #dbeafe;
+  --badge-warning-bg: #fef3c7;
+
+  --notice-info-bg: #eff6ff;
+  --notice-info-fg: #1d4ed8;
+  --notice-warn-bg: #fef3c7;
+  --notice-warn-fg: #92400e;
+
+  --attention-bg: #fffbeb;
+  --attention-border: #fcd34d;
+  --attention-input-border: #f59e0b;
+
+  --chip-bg: rgba(15, 23, 42, 0.08);
+  /* 활성 탭(주 색 바탕) 위의 개수 칩: 밝게 하면 흰 글자 대비가 떨어지므로 어둡게 깐다 */
+  --chip-on-primary-bg: rgba(0, 0, 0, 0.22);
+
+  --toast-bg: #0f172a;
+  --toast-fg: #f8fafc;
+  --toast-muted: #cbd5e1;
+  --toast-hover: rgba(255, 255, 255, 0.1);
+  --toast-border: transparent;
+  --toast-success: #4ade80;
+  --toast-error: #f87171;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: #0b1220;
+  --color-foreground: #e5e9f0;
+  --color-card: #131c2e;
+  --color-surface-sunken: #0f1727;
+  --color-muted: #1f2a3f;
+  --color-muted-strong: #334155;
+  --color-muted-foreground: #a3b0c2;
+  --color-border: #263247;
+  --color-icon-bg: #1f2a3f;
+  --color-backdrop: rgba(0, 0, 0, 0.6);
+
+  /* 다크에서는 버튼 배경(흰 글자 4.5:1)과 글자색(어두운 바탕 4.5:1)을 따로 둔다 */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-primary-text: #93c5fd;
+  --color-ring: #93c5fd;
+  --color-ring-soft: rgba(147, 197, 253, 0.3);
+  --color-primary-soft: rgba(59, 130, 246, 0.2);
+  --color-primary-subtle: rgba(59, 130, 246, 0.1);
+  --color-primary-border: rgba(96, 165, 250, 0.35);
+  --color-primary-border-strong: rgba(96, 165, 250, 0.55);
+  --color-data: #60a5fa;
+  --color-data-muted: #64748b;
+
+  --color-accent: #f59e0b;
+  --color-destructive: #dc2626;
+  --color-destructive-hover: #b91c1c;
+  --color-destructive-text: #fca5a5;
+  --color-win: #4ade80;
+  --color-lose: #fca5a5;
+  --color-attack: #fdba74;
+  --color-defense: #93c5fd;
+  --color-striker: #f97316;
+  --color-striker-text: #fdba74;
+  --color-special: #93c5fd;
+  --color-warning: #fcd34d;
+  --type-red: #f87171;
+  --type-yellow: #facc15;
+  --type-blue: #60a5fa;
+  --type-purple: #c084fc;
+  --type-green: #4ade80;
+  --type-red-soft: rgba(248, 113, 113, 0.14);
+  --type-yellow-soft: rgba(250, 204, 21, 0.12);
+  --type-blue-soft: rgba(96, 165, 250, 0.14);
+  --type-purple-soft: rgba(192, 132, 252, 0.14);
+  --type-green-soft: rgba(74, 222, 128, 0.12);
+  --type-none-soft: rgba(148, 163, 184, 0.12);
+
+  --badge-win-bg: rgba(34, 197, 94, 0.16);
+  --badge-lose-bg: rgba(239, 68, 68, 0.16);
+  --color-bond: #fb7185;
+  --bond-bg: rgba(244, 63, 94, 0.12);
+  --bond-border: rgba(251, 113, 133, 0.35);
+  --bond-bar-bg: rgba(244, 63, 94, 0.18);
+  --bond-bar: #fb7185;
+  --badge-attack-bg: rgba(249, 115, 22, 0.16);
+  --badge-defense-bg: rgba(59, 130, 246, 0.18);
+  --badge-warning-bg: rgba(245, 158, 11, 0.16);
+
+  --notice-info-bg: rgba(59, 130, 246, 0.12);
+  --notice-info-fg: #bfdbfe;
+  --notice-warn-bg: rgba(245, 158, 11, 0.13);
+  --notice-warn-fg: #fde68a;
+
+  --attention-bg: rgba(245, 158, 11, 0.1);
+  --attention-border: rgba(245, 158, 11, 0.45);
+  --attention-input-border: #f59e0b;
+
+  --chip-bg: rgba(255, 255, 255, 0.1);
+  --chip-on-primary-bg: rgba(0, 0, 0, 0.28);
+
+  --toast-bg: #1f2a3f;
+  --toast-fg: #f1f5f9;
+  --toast-muted: #a3b0c2;
+  --toast-hover: rgba(255, 255, 255, 0.08);
+  --toast-border: #334155;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ── 라이트 프리셋 ───────────────────────────── */
+:root[data-preset='sky'] {
+  --color-primary: #0369a1;
+  --color-primary-hover: #075985;
+  --color-primary-text: #0369a1;
+  --color-ring: #0369a1;
+  --color-ring-soft: rgba(3, 105, 161, 0.15);
+  --color-primary-soft: #e0f2fe;
+  --color-primary-subtle: #f0f9ff;
+  --color-primary-border: #bae6fd;
+  --color-primary-border-strong: #7dd3fc;
+  --color-data: #0ea5e9;
+}
+:root[data-preset='violet'] {
+  --color-primary: #6d28d9;
+  --color-primary-hover: #5b21b6;
+  --color-primary-text: #6d28d9;
+  --color-ring: #6d28d9;
+  --color-ring-soft: rgba(109, 40, 217, 0.15);
+  --color-primary-soft: #ede9fe;
+  --color-primary-subtle: #f5f3ff;
+  --color-primary-border: #ddd6fe;
+  --color-primary-border-strong: #c4b5fd;
+  --color-data: #8b5cf6;
+}
+:root[data-preset='pink'] {
+  --color-primary: #be185d;
+  --color-primary-hover: #9d174d;
+  --color-primary-text: #be185d;
+  --color-ring: #be185d;
+  --color-ring-soft: rgba(190, 24, 93, 0.15);
+  --color-primary-soft: #fce7f3;
+  --color-primary-subtle: #fdf2f8;
+  --color-primary-border: #fbcfe8;
+  --color-primary-border-strong: #f9a8d4;
+  --color-data: #ec4899;
+}
+:root[data-preset='teal'] {
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-text: #0f766e;
+  --color-ring: #0f766e;
+  --color-ring-soft: rgba(15, 118, 110, 0.15);
+  --color-primary-soft: #ccfbf1;
+  --color-primary-subtle: #f0fdfa;
+  --color-primary-border: #99f6e4;
+  --color-primary-border-strong: #5eead4;
+  --color-data: #14b8a6;
+}
+:root[data-preset='graphite'] {
+  --color-primary: #334155;
+  --color-primary-hover: #1e293b;
+  --color-primary-text: #334155;
+  --color-ring: #334155;
+  --color-ring-soft: rgba(51, 65, 85, 0.15);
+  --color-primary-soft: #e2e8f0;
+  --color-primary-subtle: #f1f5f9;
+  --color-primary-border: #cbd5e1;
+  --color-primary-border-strong: #94a3b8;
+  --color-data: #64748b;
+}
+
+/* ── 다크 프리셋 ─────────────────────────────── */
+:root[data-theme='dark'][data-preset='sky'] {
+  --color-primary: #0369a1;
+  --color-primary-hover: #075985;
+  --color-primary-text: #7dd3fc;
+  --color-ring: #7dd3fc;
+  --color-ring-soft: rgba(125, 211, 252, 0.3);
+  --color-primary-soft: rgba(14, 165, 233, 0.2);
+  --color-primary-subtle: rgba(14, 165, 233, 0.1);
+  --color-primary-border: rgba(56, 189, 248, 0.35);
+  --color-primary-border-strong: rgba(56, 189, 248, 0.55);
+  --color-data: #38bdf8;
+}
+:root[data-theme='dark'][data-preset='violet'] {
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-text: #c4b5fd;
+  --color-ring: #c4b5fd;
+  --color-ring-soft: rgba(196, 181, 253, 0.3);
+  --color-primary-soft: rgba(139, 92, 246, 0.22);
+  --color-primary-subtle: rgba(139, 92, 246, 0.11);
+  --color-primary-border: rgba(167, 139, 250, 0.35);
+  --color-primary-border-strong: rgba(167, 139, 250, 0.55);
+  --color-data: #a78bfa;
+}
+:root[data-theme='dark'][data-preset='pink'] {
+  --color-primary: #be185d;
+  --color-primary-hover: #9d174d;
+  --color-primary-text: #f9a8d4;
+  --color-ring: #f9a8d4;
+  --color-ring-soft: rgba(249, 168, 212, 0.3);
+  --color-primary-soft: rgba(236, 72, 153, 0.2);
+  --color-primary-subtle: rgba(236, 72, 153, 0.1);
+  --color-primary-border: rgba(244, 114, 182, 0.35);
+  --color-primary-border-strong: rgba(244, 114, 182, 0.55);
+  --color-data: #f472b6;
+}
+:root[data-theme='dark'][data-preset='teal'] {
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-text: #5eead4;
+  --color-ring: #5eead4;
+  --color-ring-soft: rgba(94, 234, 212, 0.3);
+  --color-primary-soft: rgba(20, 184, 166, 0.2);
+  --color-primary-subtle: rgba(20, 184, 166, 0.1);
+  --color-primary-border: rgba(45, 212, 191, 0.35);
+  --color-primary-border-strong: rgba(45, 212, 191, 0.55);
+  --color-data: #2dd4bf;
+}
+:root[data-theme='dark'][data-preset='graphite'] {
+  --color-primary: #475569;
+  --color-primary-hover: #334155;
+  --color-primary-text: #cbd5e1;
+  --color-ring: #cbd5e1;
+  --color-ring-soft: rgba(203, 213, 225, 0.3);
+  --color-primary-soft: rgba(148, 163, 184, 0.2);
+  --color-primary-subtle: rgba(148, 163, 184, 0.1);
+  --color-primary-border: rgba(148, 163, 184, 0.35);
+  --color-primary-border-strong: rgba(148, 163, 184, 0.55);
+  --color-data: #94a3b8;
+}
